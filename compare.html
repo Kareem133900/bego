@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقارنة السيارات - بيجو</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-car"></i>
+                <span>بيجو</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="models.html">الموديلات</a></li>
+                <li><a href="services.html">الخدمات</a></li>
+                <li><a href="compare.html" class="active">المقارنة</a></li>
+                <li><a href="checkout.html">الشراء</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1 data-aos="fade-down">مقارنة السيارات</h1>
+        <p data-aos="fade-up">قارن بين موديلات بيجو المختلفة واختر الأنسب لك</p>
+    </section>
+
+    <!-- Compare Section -->
+    <section class="compare-section">
+        <div class="container">
+            <div class="compare-wrapper">
+                <!-- Select Cars Area -->
+                <div class="select-cars-area" data-aos="fade-up">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                        <h2 style="margin:0;">اختر السيارات للمقارنة</h2>
+                        <div>
+                            <button class="btn btn-danger" onclick="clearCompare()"><i class="fas fa-trash"></i> مسح المقارنة</button>
+                        </div>
+                    </div>
+                    <div class="select-cars-grid">
+                        <div class="select-car-item">
+                            <label>السيارة الأولى</label>
+                            <select id="car1" class="car-select">
+                                <option value="">-- اختر سيارة --</option>
+                            </select>
+                            <div style="display:flex; gap:8px; margin-top:8px;">
+                                <button class="btn btn-primary" onclick="addCar(1)">
+                                    <i class="fas fa-plus"></i> أضف
+                                </button>
+                                <button class="btn btn-light" onclick="openModelPicker(1)">
+                                    <i class="fas fa-search"></i> اختر من الموديلات
+                                </button>
+                            </div>
+                        </div>
+                        <div class="select-car-item">
+                            <label>السيارة الثانية</label>
+                            <select id="car2" class="car-select">
+                                <option value="">-- اختر سيارة --</option>
+                            </select>
+                            <div style="display:flex; gap:8px; margin-top:8px;">
+                                <button class="btn btn-primary" onclick="addCar(2)">
+                                    <i class="fas fa-plus"></i> أضف
+                                </button>
+                                <button class="btn btn-light" onclick="openModelPicker(2)">
+                                    <i class="fas fa-search"></i> اختر من الموديلات
+                                </button>
+                            </div>
+                        </div>
+                        <div class="select-car-item">
+                            <label>السيارة الثالثة</label>
+                            <select id="car3" class="car-select">
+                                <option value="">-- اختر سيارة --</option>
+                            </select>
+                            <div style="display:flex; gap:8px; margin-top:8px;">
+                                <button class="btn btn-primary" onclick="addCar(3)">
+                                    <i class="fas fa-plus"></i> أضف
+                                </button>
+                                <button class="btn btn-light" onclick="openModelPicker(3)">
+                                    <i class="fas fa-search"></i> اختر من الموديلات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison Table -->
+                <div class="comparison-table-wrapper" data-aos="fade-up">
+                    <div id="comparisonTable"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Features -->
+    <section class="comparison-features">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">كيفية استخدام أداة المقارنة؟</h2>
+            <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div class="feature-card" data-aos="flip-left">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-pointer"></i>
+                    </div>
+                    <h3>اختر السيارات</h3>
+                    <p>اختر حتى 3 سيارات من القائمة المنسدلة أعلاه</p>
+                </div>
+                <div class="feature-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>قارن المواصفات</h3>
+                    <p>شاهد جميع المواصفات والميزات بشكل منظم وسهل</p>
+                </div>
+                <div class="feature-card" data-aos="flip-left" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>اتخذ قرارك</h3>
+                    <p>اختر السيارة الأنسب لاحتياجاتك وميزانيتك</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Section -->
+    <section class="consultation-section" style="background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: white; padding: 60px 20px; text-align: center;">
+        <div class="container">
+            <h2 data-aos="fade-up" style="color: white; margin-bottom: 15px;">هل تحتاج إلى استشارة مجانية؟</h2>
+            <p data-aos="fade-up" data-aos-delay="200" style="margin-bottom: 30px; font-size: 1.1rem;">يمكنك التحدث مع أحد خبرائنا للمساعدة في اختيار السيارة المناسبة</p>
+            <a href="https://wa.me/966xxxxxxxxx" target="_blank" class="btn btn-light" data-aos="fade-up" data-aos-delay="400">
+                <i class="fab fa-whatsapp"></i> تواصل معنا الآن
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>عن بيجو</h4>
+                    <p>متخصصة في توفير أفضل السيارات الفاخرة بأسعار منافسة</p>
+                </div>
+                <div class="footer-section">
+                    <h4>الروابط السريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="models.html">الموديلات</a></li>
+                        <li><a href="services.html">الخدمات</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <p>📞 +0123456789</p>
+                    <p>📧 info@peugeot.sa</p>
+                </div>
+                <div class="footer-section">
+                    <h4>تابعنا</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 بيجو. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Model Picker Modal -->
+    <div class="modal" id="modelPickerModal">
+        <div class="modal-content">
+            <span class="close" id="modelPickerClose">&times;</span>
+            <div class="modal-body" id="modelPickerBody" style="padding:20px; max-height:70vh; overflow:auto;"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+    <script src="compare-script.js"></script>
+</body>
+</html>
