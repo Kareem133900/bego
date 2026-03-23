@@ -24,7 +24,7 @@ function populatePlanSelection() {
             <span class="plan-label">
                 <div class="plan-header">
                     <strong>${plan.name}</strong>
-                    <span class="plan-price">${plan.price.toLocaleString('ar-SA')} ريال</span>
+                    <span class="plan-price">${plan.price.toLocaleString('ar-EG')} جنيه</span>
                 </div>
                 <small>${plan.features.slice(0, 2).join(' • ')}</small>
             </span>
@@ -58,8 +58,8 @@ function selectPlan(planId) {
     if (selectedPlan) {
         // Update left side summary
         document.getElementById('planName').textContent = selectedPlan.name;
-        document.getElementById('planPrice').textContent = selectedPlan.price.toLocaleString('ar-SA') + ' ريال';
-        document.getElementById('totalPrice').textContent = selectedPlan.price.toLocaleString('ar-SA') + ' ريال';
+        document.getElementById('planPrice').textContent = selectedPlan.price.toLocaleString('ar-EG') + ' جنيه';
+        document.getElementById('totalPrice').textContent = selectedPlan.price.toLocaleString('ar-EG') + ' جنيه ';
         
         // Update features list
         const featuresList = document.getElementById('planFeatures');
@@ -254,7 +254,7 @@ function showSuccessModal(orderData) {
                 </div>
                 <div class="confirmation-item">
                     <span>السعر:</span>
-                    <strong style="color: var(--accent);">${orderData.planPrice.toLocaleString('ar-SA')} ريال</strong>
+                    <strong style="color: var(--accent);">${orderData.planPrice.toLocaleString('ar-SA')} جنيه</strong>
                 </div>
             </div>
             
@@ -302,7 +302,7 @@ function downloadReceipt(orderDataStr) {
     تفاصيل الباقة:
     ───────────────
     الباقة: ${orderData.plan}
-    السعر: ${orderData.planPrice.toLocaleString('ar-SA')} ريال
+    السعر: ${orderData.planPrice.toLocaleString('ar-SA')} جنيه
     طريقة الدفع: ${orderData.paymentMethod === 'credit-card' ? 'بطاقة ائتمان' : orderData.paymentMethod === 'bank-transfer' ? 'تحويل بنكي' : 'تقسيط'}
     
     ═════════════════════════════════════

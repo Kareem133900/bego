@@ -31,7 +31,7 @@ function openModelPicker(position) {
                 <div style="color:#666; font-size:0.95rem;">${car.description}</div>
             </div>
             <div style="text-align:right; min-width:110px;">
-                <div style="font-weight:700;">${car.price} ريال</div>
+                <div style="font-weight:700;">${car.price} جنيه</div>
                 <div style="color:#888; font-size:0.9rem;">${getCategoryName(car.category)}</div>
             </div>
         </div>
@@ -81,7 +81,7 @@ function populateSelects() {
             const option = document.createElement('option');
             option.value = car.id;
             // عرض اسم السيارة والسعر في القائمة (car.price نص حالياً)
-            option.textContent = car.name + ' - ' + car.price + ' ريال';
+            option.textContent = car.name + ' - ' + car.price + ' جنيه';
             select.appendChild(option);
         });
     });
